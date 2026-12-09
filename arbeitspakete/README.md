@@ -30,10 +30,12 @@ Arbeite im Repo <Pfad zum lokalen Klon>. Lies zuerst SPEC.md und arbeitspakete/R
 1. Nur die Dateien anlegen oder ändern, die im Paket unter "Dateien" stehen. Braucht es eine weitere Datei, im Bericht begründen.
 2. Keine npm-Pakete, kein Build-Tool, kein Framework. Node >= 20 und Browser-Standard reichen.
 3. Nichts erfinden, was die SPEC offenlässt. Unklarheiten als offene Frage in den Bericht.
-4. Vor dem Commit alle Abnahmebefehle des Pakets ausführen. Sind sie rot, nicht committen, sondern reparieren oder im Bericht melden.
+4. Vor dem Commit alle Abnahmebefehle des Pakets, alle Tests (`node --test tests/*.test.mjs`) und den Validator (`node scripts/validate-recipes.mjs`) ausführen. Sind sie rot, nicht committen, sondern reparieren oder im Bericht melden.
 5. Commit-Nachricht: `P<n>: <kurze Beschreibung>`.
 6. Keine Geheimnisse ins Repo (keine Haushalts-ID, keine Passwörter).
 7. Kein Dash als Satzzeichen in deutschen UI-Texten, normale deutsche Anführungszeichen.
+8. Nach dem Commit `git fetch` ausführen. Hat jemand anderes inzwischen auf den Branch gepusht, nicht pushen, sondern im Bericht melden. Sonst auf den aktuellen Branch pushen, nie mit `--force`.
+9. Können Browser-Abnahmen nicht laufen (zum Beispiel weil der lokale Server blockiert ist), im Bericht genau die Kriterien auflisten, die Florian selbst prüfen muss.
 
 ## Format Abschlussbericht
 
@@ -42,6 +44,9 @@ Paket: P<n>
 Status: fertig | teilweise | blockiert
 Geänderte Dateien: ...
 Abnahme: <Befehl> -> <Ergebnis>, je Kriterium eine Zeile
+Tests und Validator: <bestanden>/<gesamt>
+Push: <Branch> | nicht gepusht, weil ...
+Manuell zu prüfen: keine | <Kriterium>, ...
 Abweichungen von der SPEC: keine | ...
 Offene Fragen: keine | ...
 ```
